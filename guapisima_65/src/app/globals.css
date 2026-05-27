@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════
+   GUAPÍSIMA — Design System Tokens
+   Direction: "Lujo Nocturno" (Dark Luxury)
+   ═══════════════════════════════════════════════════ */
+
+:root {
+  /* ── Base oscura ── */
+  --color-bg-primary: hsl(220, 15%, 8%);
+  --color-bg-secondary: hsl(220, 12%, 12%);
+  --color-bg-card: hsl(220, 10%, 15%);
+  --color-bg-elevated: hsl(220, 10%, 18%);
+
+  /* ── Rose Gold (acento principal) ── */
+  --color-accent: hsl(15, 45%, 65%);
+  --color-accent-light: hsl(15, 50%, 78%);
+  --color-accent-dark: hsl(15, 40%, 50%);
+  --color-accent-glow: hsla(15, 45%, 65%, 0.25);
+
+  /* ── Texto ── */
+  --color-text-primary: hsl(30, 15%, 92%);
+  --color-text-secondary: hsl(220, 8%, 55%);
+  --color-text-muted: hsl(220, 8%, 40%);
+
+  /* ── Estados ── */
+  --color-success: hsl(155, 50%, 45%);
+  --color-warning: hsl(40, 85%, 55%);
+  --color-error: hsl(0, 65%, 55%);
+
+  /* ── Espaciado & Radii ── */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* ── Transiciones ── */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Tailwind v4 Theme Tokens ── */
+@theme inline {
+  --color-background: var(--color-bg-primary);
+  --color-foreground: var(--color-text-primary);
+  --color-accent: var(--color-accent);
+  --color-accent-light: var(--color-accent-light);
+  --color-card: var(--color-bg-card);
+  --color-muted: var(--color-text-muted);
+  --color-secondary: var(--color-text-secondary);
+
+  --font-display: var(--font-playfair);
+  --font-body: var(--font-outfit);
+  --font-accent: var(--font-cormorant);
+}
+
+/* ═══════════════════════════════════════════════════
+   Base Styles
+   ═══════════════════════════════════════════════════ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ═══════════════════════════════════════════════════
+   Typography
+   ═══════════════════════════════════════════════════ */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-playfair), Georgia, serif;
+  line-height: 1.2;
+  font-weight: 400;
+  color: var(--color-text-primary);
+}
+
+/* ═══════════════════════════════════════════════════
+   Selection
+   ═══════════════════════════════════════════════════ */
+
+::selection {
+  background-color: hsla(15, 45%, 65%, 0.3);
+  color: var(--color-text-primary);
+}
+
+/* ═══════════════════════════════════════════════════
+   Scrollbar (Webkit)
+   ═══════════════════════════════════════════════════ */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-bg-card);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+/* ═══════════════════════════════════════════════════
+   Utility Classes
+   ═══════════════════════════════════════════════════ */
+
+.text-gradient-gold {
+  background: linear-gradient(
+    135deg,
+    var(--color-accent-light) 0%,
+    var(--color-accent) 50%,
+    var(--color-accent-dark) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.glass-effect {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glow-accent {
+  box-shadow: 0 0 20px var(--color-accent-glow),
+              0 0 40px rgba(196, 144, 122, 0.1);
+}
+
+.line-gold {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-accent) 50%,
+    transparent 100%
+  );
+}
+
+/* ═══════════════════════════════════════════════════
+   Animations
+   ═══════════════════════════════════════════════════ */
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px var(--color-accent-glow); }
+  50% { box-shadow: 0 0 40px var(--color-accent-glow), 0 0 60px rgba(196, 144, 122, 0.15); }
+}
+
+.animate-shimmer {
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Custom Calendar Styles */
+.custom-calendar-wrapper {
+  --rdp-accent-color: hsl(15, 45%, 65%);
+  --rdp-background-color: hsl(15, 45%, 65%, 0.1);
+  --rdp-accent-background-color: hsl(15, 45%, 65%);
+  --rdp-day-font: var(--font-body);
+  --rdp-day-color: hsl(30, 15%, 92%);
+  --rdp-day-color-hover: hsl(15, 45%, 65%);
+  --rdp-day-color-selected: hsl(220, 15%, 8%);
+  
+  font-family: var(--font-body);
+}
+
+.custom-calendar-wrapper .rdp-day {
+  color: var(--rdp-day-color);
+}
+.custom-calendar-wrapper .rdp-button:hover:not([disabled]) {
+  background-color: var(--rdp-background-color);
+  color: var(--rdp-day-color-hover);
+}
+.custom-calendar-wrapper .rdp-day_selected, 
+.custom-calendar-wrapper .rdp-day_selected:focus-visible, 
+.custom-calendar-wrapper .rdp-day_selected:hover {
+  background-color: var(--rdp-accent-background-color);
+  color: var(--rdp-day-color-selected);
+  font-weight: bold;
+}
+.custom-calendar-wrapper .rdp-caption_label {
+  color: var(--rdp-accent-color);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.custom-calendar-wrapper .rdp-nav_button {
+  color: var(--rdp-day-color);
+}
+
